@@ -1,77 +1,86 @@
-# FTP Client for Agon Light / Console8
 
-An interactive command-line FTP client for the **Agon** platform (MOS), built with `agondev` and designed to work seamlessly with **ESP-12S** Wi-Fi modules (Espressif AT firmware 1.7.x) ** (`--uart1-esp8266`).
+A dedicated collection of native networking utilities for **Agon** computers (Agon Light, Agon Light 2, Console8, and eZ80-compatible builds), specifically engineered to leverage **RTS/CTS hardware flow control** over **Port C (`UART1`)** using **ESP-12 series** Wi-Fi modules.
 
-## Features
+> **Note for standard ESP-01S / Olimex module users:** Standard ESP-01/01S modules do not expose the `RTS` and `CTS` pins on their header. If your Agon uses a stock ESP-01S module, please use the standard software-throttled repository instead.
 
-- **No Hardware Flow Control Required:** Uses passive TCP reception (`AT+CIPRECVMODE=1`) and multiplexed links (`AT+CIPMUX=1`), making it 100% compatible with the **ESP-01S** (TX/RX only, no RTS/CTS pins) at 115200 bps without losing binary bytes.
-- **Passive Mode (`PASV`):** Works behind NAT/routers without opening listening ports on the ESP module.
-- **Binary Transfers (`TYPE I`):** Safe transfer of executables (`.bin`), images (`.bmp`), and archives with real-time byte counter and KB/s speed reporting.
-- **Interactive Shell:** Browse both remote and local SD card directories, download (`get`), and upload (`put`) files in a single session.
+---
 
-## Requirements
+## Supported Wi-Fi Modules
 
-- **Hardware:** Agon Light / Agon Console8 with an ESP-01S or ESP-12S module running Espressif AT firmware `1.7.x` connected to UART1 (already connected to a Wi-Fi access point).
-- **Emulator:** `fab-agon-emulator` (`v2.0.0-beta2` or newer) launched with `--uart1-esp8266`.
-- **Toolchain (for building from source):** `agondev` (`v0.24` or newer).
+This repository supports **ESP8266-based modules** running standard **Espressif AT Firmware** (`115200 bps, 8N1`) that expose `GPIO13` (`CTS`) and `GPIO15` (`RTS`):
 
-## Usage
+* **ESP-12S** *(Recommended — includes internal pull-up/pull-down resistors on `EN`, `RST`, `GPIO0`, `GPIO2`, and `GPIO15`)*
+* **ESP-12F** *(Compatible — requires external pull-up resistors on `EN`/`GPIO0`/`GPIO2` and pull-down on `GPIO15` if not mounted on an adapter board)*
+* **ESP-12E** *(Compatible with the same external boot resistor requirements as ESP-12F)*
+* **ESP-07 / ESP-07S** *(Compatible — same ESP8266EX pinout with external antenna connector)*
+* **NodeMCU / Wemos D1 Mini (ESP-12 based)** *(Compatible when exposing `D7`/`GPIO13` and `D8`/`GPIO15` at 3.3V logic)*
 
-Copy `ftp.bin` to your SD card (for example inside `/bin/` so it can be run from any directory using `*ftp`).
+---
 
-### Syntax
+## Key Features of This Version
 
-```text
-*ftp <host[:port]> [port]
-```
+1. **Zero-Drop Hardware Flow Control (`uart1_fc.asm`):**
+   * Because standard Agon MOS does not manage `UART1` modem control lines via `mos_uopen`, these tools control **Port C** directly at register level (`PC2` = `/RTS1`, `PC3` = `/CTS1`) via low-level eZ80 ADL assembly routines.
+   * During microSD card writes (`mos_fwrite`), `/RTS1` is asserted high (`1`), immediately pausing the ESP module at the hardware level and preventing 16-byte UART FIFO overflows.
+2. **Elimination of Artificial Inter-Byte Delays:**
+   * Removes software busy-wait loops between transmitted bytes. Data is pushed at full `115200 bps` wire speed, governed strictly by the ESP module's `RTS` signal (`PC3`).
+3. **2 KB Burst Transfers:**
+   * Uses `2048-byte` data chunks (`AT+CIPRECVDATA` / `AT+CIPSEND`) to maximize throughput without sacrificing reliability.
+4. **Wildcard Batch Transfers (`*` and `?`):**
+   * Both `get` and `put` natively support `*` and `?` wildcards (case-insensitive for FAT32 compatibility), automatically downloading (`NLST`) or uploading matching files sequentially. Press `ESC` at any time to abort a batch operation.
+5. **Automatic Keep-Alive & Clean Timeout Handling:**
+   * Non-blocking command prompt sends periodic `NOOP` keep-alive commands during idle periods and cleanly detects remote server timeouts/disconnects.
+6. **Clean Hardware Restoration on Exit:**
+   * Upon closing (whether via `quit` or remote timeout), every utility automatically disables flow control on the ESP module (`AT+UART_CUR=115200,8,1,0,0`) and restores `PC2` and `PC3` to high-impedance inputs (`uart1_fc_deinit`), ensuring legacy Agon network tools continue working without rebooting the system.
+7. **Native `115200 bps` Compatibility:**
+   * Operates at the factory default `115200 bps` on both ends, matching the real-world SPI microSD write ceiling on the eZ80 while avoiding baud-rate desynchronization issues.
 
-### Examples
+---
 
-```text
-*ftp 192.168.0.100
-*ftp 192.168.0.100:2121
-*ftp 192.168.0.100 2121
-```
+## Hardware Wiring (Agon Port C <-> ESP-12S/F)
 
-If no port is specified, port `21` is used by default. When prompted for `Username`, press **Enter** to log in as `anonymous`.
+All signals operate at **3.3V logic**. Do not connect 5V signals to the eZ80 or ESP8266.
 
-### Interactive Commands
+| Agon GPIO Pin | eZ80 Function | Direction | ESP-12S / ESP-12F Pin | ESP Function |
+| :--- | :--- | :---: | :--- | :--- |
+| **`3.3V`** | Power | $\rightarrow$ | **`VCC`** | 3.3V Power *(add 100–470 µF decoupling cap)* |
+| **`GND`** | Ground | $\leftrightarrow$ | **`GND`** | Ground |
+| **`PC0`** | `TxD1` (UART1 TX) | $\rightarrow$ | **`RXD`** | UART0 RX |
+| **`PC1`** | `RxD1` (UART1 RX) | $\leftarrow$ | **`TXD`** | UART0 TX |
+| **`PC2`** | `/RTS1` (Output) | $\rightarrow$ | **`GPIO13`** | `CTS` (Clear To Send, active low) |
+| **`PC3`** | `/CTS1` (Input) | $\leftarrow$ | **`GPIO15`** | `RTS` (Request To Send, active low) |
 
-| Command | Description |
-| :--- | :--- |
-| `ls [path]` / `dir` | List files and folders in the current remote directory |
-| `lls` / `ldir` | List files and folders in the current local SD card directory |
-| `cd <dir>` | Change remote directory (`cd ..` to go up one level) |
-| `pwd` | Print current remote working directory |
-| `lcd <dir>` | Change local SD card working directory |
-| `get <file>` | Download a remote file to the current SD card directory |
-| `get *.<files>` | Download a remote batch files to the current SD card directory |
-| `put <file>` | Upload a local file from the SD card to the current remote directory |
-| `put *.<files>` | Upload a local batch files from the SD card to the current remote directory |
-| `help` / `?` | Show available commands |
-| `quit` / `bye` | Close the FTP session and return to MOS |
+*(Note: Disconnect or disable any stock ESP-01S module connected to `UART1` to avoid bus contention on `PC1` / `RxD1`).*
 
-## Quick Local Server Setup (Testing / LAN File Sharing)
+---
 
-You can run a lightweight FTP server on Linux, macOS, or Windows using Python (`pyftpdlib`) to transfer files to and from your Agon over Wi-Fi:
+## Verified Server-Side Benchmarks & Integrity (`vsftpd` at 115,200 bps)
 
-```bash
-pip install pyftpdlib
-python3 -m pyftpdlib -w -p 2121
-```
-*(Omit `-w` for read-only access).*
+All throughput figures below were measured directly on the host FTP server (`vsftpd`) using physical **Agon** hardware (`18.432 MHz eZ80`) connected to an **ESP-12S** over Wi-Fi:
 
-## Current Limitations & Notes
+### 1. Large Single-File Round-Trip Integrity Test
+* **Payload:** `wolf3d-0.0.2a.zip` (**21,135,572 bytes** / ~20.16 MiB)
+* **Download (`get` to microSD):** **8.45 KB/s** sustained
+* **Upload (`put` from microSD):** **5.76 KB/s** sustained *(+70% improvement over software-paced transfers)*
+* **Round-Trip Data Integrity (`42.27 MB` total moved):** **100% bit-exact** (`SHA-256` checksum verified identical between original and re-uploaded files, zero dropped or corrupted bytes).
 
-- **Plain FTP Only (No FTPS / SFTP):** Standard ESP-01S AT `1.7.x` firmware does not support TLS/SSL encryption on FTP data channels, so the server must allow unencrypted FTP connections.
-- **Passive Mode (`PASV`) Only:** Active mode (`PORT`) is not implemented.
-- **Single and multiple File Transfers:** `get` and `put` operate on one file at a time (wildcards such as `mget` / `mput` are supported).
-- **Direct Overwrite:** `get` and `put` overwrite existing destination files without prompting for confirmation.
-- **Single-Packet Greeting / Multi-line Banners:** Servers with very long multi-line welcome banners (`220-...`) split across multiple TCP packets may leave trailing banner lines in the control buffer on initial connect.
-- **Pre-configured Wi-Fi:** Assumes the ESP module is already associated with your Wi-Fi network (e.g., configured via `netman` or saved in ESP flash with `AT+CWJAP`).
+### 2. Multi-File Wildcard Batch Test (`get *.bin` & `put *.bin`)
+* **Batch Download (`get *.bin`, 6 files / ~1.0 MB total):** **8.46 – 9.34 KB/s** sustained on medium/large binaries (`99 KB` – `382 KB`), skipping subdirectories automatically.
+* **Batch Upload (`put *.bin`, 7 files / ~1.04 MB total):** **4.15 – 6.05 KB/s** sustained across all files.
+
+---
+
+## Included Utilities
+
+* **`esp12f` (Hardware Flow Control Diagnostic):** Sends `AT+UART_CUR=115200,8,1,0,3` and `AT+GMR` while enforcing a 20 ms delay per received byte to verify that `/RTS1` and `/CTS1` are properly wired and throttling the ESP module without FIFO loss.
+* **`ftp` (Passive Binary FTP Client):** Full-featured FTP client supporting `ls`, `lls`, `cd`, `lcd`, `pwd`, `get <file|pattern>`, `put <file|pattern>`, and `quit` with 2 KB hardware-throttled block transfers.
+
+---
 
 ## Building from Source
 
+Built with **AgonDev** (Clang + GNU Binutils for eZ80 in ADL mode):
+
 ```bash
-make clean && make
+make
 ```
