@@ -45,7 +45,9 @@ If no port is specified, port `21` is used by default. When prompted for `Userna
 | `pwd` | Print current remote working directory |
 | `lcd <dir>` | Change local SD card working directory |
 | `get <file>` | Download a remote file to the current SD card directory |
+| `get *.<file>` | Download a remote batch files to the current SD card directory |
 | `put <file>` | Upload a local file from the SD card to the current remote directory |
+| `put *.<file>` | Upload a local batch files from the SD card to the current remote directory |
 | `help` / `?` | Show available commands |
 | `quit` / `bye` | Close the FTP session and return to MOS |
 
@@ -63,7 +65,7 @@ python3 -m pyftpdlib -w -p 2121
 
 - **Plain FTP Only (No FTPS / SFTP):** Standard ESP-01S AT `1.7.x` firmware does not support TLS/SSL encryption on FTP data channels, so the server must allow unencrypted FTP connections.
 - **Passive Mode (`PASV`) Only:** Active mode (`PORT`) is not implemented.
-- **Single-File Transfers:** `get` and `put` operate on one file at a time (wildcards such as `mget` / `mput` are not yet supported).
+- **Single and multiple File Transfers:** `get` and `put` operate on one file at a time (wildcards such as `mget` / `mput` are supported).
 - **Direct Overwrite:** `get` and `put` overwrite existing destination files without prompting for confirmation.
 - **Single-Packet Greeting / Multi-line Banners:** Servers with very long multi-line welcome banners (`220-...`) split across multiple TCP packets may leave trailing banner lines in the control buffer on initial connect.
 - **Pre-configured Wi-Fi:** Assumes the ESP module is already associated with your Wi-Fi network (e.g., configured via `netman` or saved in ESP flash with `AT+CWJAP`).
