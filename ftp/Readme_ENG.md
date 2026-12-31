@@ -1,6 +1,6 @@
 # FTP Client for Agon Light / Console8
 
-An interactive command-line FTP client for the **Agon** platform (MOS), built with `agondev` and designed to work seamlessly with **ESP-01S / ESP-12S** Wi-Fi modules (Espressif AT firmware 1.7.x) as well as **Fab Agon Emulator** (`--uart1-esp8266`).
+An interactive command-line FTP client for the **Agon** platform (MOS), built with `agondev` and designed to work seamlessly with **ESP-12S** Wi-Fi modules (Espressif AT firmware 1.7.x) ** (`--uart1-esp8266`).
 
 ## Features
 
