@@ -48,8 +48,9 @@ All signals operate at **3.3V logic levels**. Do not connect 5V signals to the e
 
 ## 📂 Included Utilities
 
-* **`esp12f`:** Hardware flow control diagnostic tool (`AT+UART_CUR=115200,8,1,0,3` + `AT+GMR` with intentional 20 ms per-byte read delays to verify `/RTS1` and `/CTS1` signaling).
+* **`esp12-test`:** Hardware flow control diagnostic tool (`AT+UART_CUR=115200,8,1,0,3` + `AT+GMR` with intentional 20 ms per-byte read delays to verify `/RTS1` and `/CTS1` signaling).
 * **`ftp`:** Passive binary FTP client with wildcard batch transfers (`get` / `put` with `*` and `?`), non-blocking `ESC` abort, and automatic `NOOP` keep-alive.
+* **`wifi`:** A native interactive Wi-Fi configuration utility for **Agon** computers (Agon Light, Agon Light 2, Console8, and eZ80-compatible builds), engineered to take advantage of **RTS/CTS hardware flow control** over **Port C (`UART1`)** on **ESP-12 series** Wi-Fi modules.
 
 ---
 
