@@ -1,6 +1,6 @@
 # Cliente FTP para Agon Light / Console8
 
-Cliente FTP interactivo de línea de comandos para la plataforma **Agon** (MOS), desarrollado con `agondev` y diseñado para funcionar sin problemas tanto con módulos Wi-Fi **ESP-01S / ESP-12S** (firmware Espressif AT `1.7.x`) como con **Fab Agon Emulator** (`--uart1-esp8266`).
+Cliente FTP interactivo de línea de comandos para la plataforma **Agon** (MOS), desarrollado con `agondev` y diseñado para funcionar sin problemas tanto con módulos Wi-Fi **ESP-12S** (firmware Espressif AT `1.7.x`) (`--uart1-esp8266`).
 
 ## Características
 
@@ -45,7 +45,9 @@ Si no se indica ningún puerto, se utiliza el puerto `21` por defecto. Cuando so
 | `pwd` | Muestra la ruta del directorio remoto actual |
 | `lcd <carpeta>` | Cambia el directorio local actual en la tarjeta SD |
 | `get <archivo>` | Descarga un archivo remoto al directorio actual de la SD |
+| `get *.<archivo>` | Descarga múltiples archivos desde el remoto al directorio actual de la SD |
 | `put <archivo>` | Sube un archivo local desde la SD al directorio remoto actual |
+| `put .*<archivos>` | Sube múltiples archivos locales desde la SD al directorio remoto actual |
 | `help` / `?` | Muestra los comandos disponibles |
 | `quit` / `bye` | Cierra la sesión FTP y regresa a MOS |
 
@@ -63,7 +65,6 @@ python3 -m pyftpdlib -w -p 2121
 
 - **Solo FTP plano (sin FTPS / SFTP):** El firmware estándar AT `1.7.x` del ESP-01S no soporta cifrado TLS/SSL en los canales de datos FTP, por lo que el servidor debe permitir conexiones FTP sin cifrar.
 - **Solo modo pasivo (`PASV`):** El modo activo (`PORT`) no está implementado.
-- **Transferencias de un solo archivo:** `get` y `put` trabajan sobre un archivo a la vez (aún no soportan comodines como `mget` o `mput`).
 - **Sobrescritura directa:** `get` y `put` sobrescriben los archivos existentes en destino sin pedir confirmación previa.
 - **Mensajes de bienvenida multilínea:** Servidores con banners de bienvenida muy largos (`220-...`) divididos en varios paquetes TCP pueden dejar líneas residuales en el buffer de control al conectar.
 - **Wi-Fi preconfigurado:** Se asume que el módulo ESP ya está conectado a tu red Wi-Fi (por ejemplo mediante `netman` o guardado en la flash del ESP con `AT+CWJAP`).
