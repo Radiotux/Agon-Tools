@@ -45,9 +45,9 @@ If no port is specified, port `21` is used by default. When prompted for `Userna
 | `pwd` | Print current remote working directory |
 | `lcd <dir>` | Change local SD card working directory |
 | `get <file>` | Download a remote file to the current SD card directory |
-| `get *.<file>` | Download a remote batch files to the current SD card directory |
+| `get *.<files>` | Download a remote batch files to the current SD card directory |
 | `put <file>` | Upload a local file from the SD card to the current remote directory |
-| `put *.<file>` | Upload a local batch files from the SD card to the current remote directory |
+| `put *.<files>` | Upload a local batch files from the SD card to the current remote directory |
 | `help` / `?` | Show available commands |
 | `quit` / `bye` | Close the FTP session and return to MOS |
 
