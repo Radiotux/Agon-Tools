@@ -56,7 +56,7 @@ All signals operate at **3.3V logic levels**. Do not connect 5V signals to the e
 
 ## 🛠 Compilation
 
-All programs in this repository are built using **[AgonDev](https://github.com)** (Clang + GNU Binutils for eZ80 in ADL mode):
+All programs in this repository are built using **[AgonDev]([https://github.com](https://github.com/AgonCommunity/agondev)** (Clang + GNU Binutils for eZ80 in ADL mode):
 
 1. Navigate to the desired utility's directory (e.g., `cd ftp/src`).
 2. Run `make` to build the binary.
@@ -66,10 +66,10 @@ All programs in this repository are built using **[AgonDev](https://github.com)*
 ## 🔗 Official & Community Resources
 
 * **Classic Agon Utilities (ESP-01/S & System Tools):** [Radiotux/Agon-Software](https://github.com/Radiotux/Agon-Software)
-* **Toolchain:** [AgonDev (C/C++ Toolchain)](https://github.com)
-* **Emulator:** [Fab Agon Emulator](https://github.com)
-* **Documentation (English):** [Agon Community Documentation](https://github.com)
-* **Documentación (Español):** [Agon Documentación en Español](https://github.io)
+* **Toolchain:** [AgonDev (C/C++ Toolchain)](https://github.com/AgonCommunity/agondev))
+* **Emulator:** [Fab Agon Emulator](https://github.com/AgonCommunity/fab-agon-emulator))
+* **Documentation (English):** [Agon Community Documentation]( https://github.com/AgonCommunity/agon-docs)
+* **Documentación (Español):** [Agon Documentación en Español](https://radiotux.github.io/Agon-Docs-ES/)
 
 ---
 
