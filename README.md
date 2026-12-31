@@ -56,7 +56,7 @@ All signals operate at **3.3V logic levels**. Do not connect 5V signals to the e
 
 ## 🛠 Compilation
 
-All programs in this repository are built using **[AgonDev]([ttps://github.com/AgonCommunity/agondev](https://github.com/AgonCommunity/agondev))** (Clang + GNU Binutils for eZ80 in ADL mode):
+All programs in this repository are built using **[AgonDev]([https://github.com/AgonCommunity/agondev](https://github.com/AgonCommunity/agondev))** (Clang + GNU Binutils for eZ80 in ADL mode):
 
 1. Navigate to the desired utility's directory (e.g., `cd ftp/src`).
 2. Run `make` to build the binary.
