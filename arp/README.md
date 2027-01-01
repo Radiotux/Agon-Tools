@@ -20,9 +20,9 @@ Requires an **ESP-12S** (recommended) or **ESP-12F/07** running standard Espress
 
 ## Compilation
 
-Build using the AgonDev toolchain from the ping/ directory:
+Build using the AgonDev toolchain from the arp/ directory:
 make clean && make
-Copy the resulting binary bin/ping.bin into your /Bin/ directory on the Agon microSD card.
+Copy the resulting binary bin/arp.bin into your /Bin/ directory on the Agon microSD card.
 
 ## Usage
 
