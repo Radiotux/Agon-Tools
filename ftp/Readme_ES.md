@@ -1,6 +1,6 @@
 Colección de utilidades nativas de red para computadoras **Agon** (Agon Light, Agon Light 2, Console8 y sistemas compatibles con eZ80), diseñada específicamente para aprovechar el **control de flujo por hardware (`RTS/CTS`)** a través del **Puerto C (`UART1`)** utilizando módulos Wi-Fi de la **serie ESP-12**.
 
-> **Nota para usuarios con módulo estándar ESP-01S / Olimex:** Los módulos ESP-01/01S de fábrica no exponen los pines `RTS` y `CTS` en su conector. Si tu Agon utiliza un módulo ESP-01S estándar, utiliza el repositorio clásico con temporización por software.
+> **Nota para usuarios con módulo estándar ESP-01S / Olimex:** Los módulos ESP-01/01S de fábrica no exponen los pines `RTS` y `CTS` en su conector. Si tu Agon utiliza un módulo ESP-01S estándar, utiliza el repositorio clásico con temporización por software: https://github.com/Radiotux/Agon-Software 
 
 ---
 

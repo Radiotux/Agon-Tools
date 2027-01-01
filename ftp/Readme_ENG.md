@@ -1,7 +1,7 @@
 
 A dedicated collection of native networking utilities for **Agon** computers (Agon Light, Agon Light 2, Console8, and eZ80-compatible builds), specifically engineered to leverage **RTS/CTS hardware flow control** over **Port C (`UART1`)** using **ESP-12 series** Wi-Fi modules.
 
-> **Note for standard ESP-01S / Olimex module users:** Standard ESP-01/01S modules do not expose the `RTS` and `CTS` pins on their header. If your Agon uses a stock ESP-01S module, please use the standard software-throttled repository instead.
+> **Note for standard ESP-01S / Olimex module users:** Standard ESP-01/01S modules do not expose the `RTS` and `CTS` pins on their header. If your Agon uses a stock ESP-01S module, please use the standard software-throttled repository instead https://github.com/Radiotux/Agon-Software
 
 ---
 
