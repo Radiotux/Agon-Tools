@@ -11,23 +11,11 @@ Key Improvements over the ESP-01S Version
 
 ## Hardware Requirements & Wiring
 
-Requires an ESP-12S (recommended) or ESP-12F/07 running standard Espressif AT firmware (115200 bps, 8N1) wired to Agon's Port C GPIO header:
+Requires an **ESP-12S** (recommended) or **ESP-12F/07** running standard Espressif AT firmware (`115200 bps, 8N1`) wired to Agon's **Port C** GPIO header:
 
-Agon GPIO	eZ80 Signal	Direction	ESP-12S Pin	ESP Function
-3.3V
-	Power	→	VCC	3.3V (100–470 µF decoupling cap recommended)
-GND
-	Ground	\(\leftrightarrow \)	GND	Ground
-PC0
-	TxD1 (UART1 TX)	→	RXD	UART0 RX
-PC1
-	RxD1 (UART1 RX)	←	TXD	UART0 TX
-PC2
-	/RTS1 (Output)	→	GPIO13	CTS (Clear To Send, active low)
-PC3
-	/CTS1 (Input)	←	GPIO15	RTS (Request To Send, active low)
+![Agon Light 2 to ESP-12S Wi-Fi Hardware Flow Control Wiring Diagram](https://github.com/Radiotux/Agon-Tools/raw/main/esp12-test/preview.jpeg)
 
-(For users with standard ESP-01/01S modules without RTS/CTS pins, please use the software-timed version in Radiotux/Agon-Software) https://github.com/Radiotux/Agon-Software
+*(For users with standard ESP-01/01S modules without RTS/CTS pins, please use the software-timed version in [Radiotux/Agon-Software](https://github.com/Radiotux/Agon-Software)).*
 
 ## Compilation
 
