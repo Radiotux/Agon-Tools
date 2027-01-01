@@ -1,4 +1,4 @@
-/* route.c - Part 1 of 3 (ESP-12S/F RTS/CTS + UART1_IER isolation) */
+/* route.c - (ESP-12S/F RTS/CTS + UART1_IER isolation) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -145,7 +145,7 @@ static void deinit_esp(volatile uint8_t *sv) {
     flush_uart();
     uart1_fc_deinit();
 }
-/* route.c - Part 2 of 3 (Subnet bitwise math, /Mos/hosts lookup & gateway check) */
+/* route.c - (Subnet bitwise math, /Mos/hosts lookup & gateway check) */
 
 static bool extract_token_from_rx(const char *token, char *output, size_t max_len) {
     char *p = strstr(rx_buf, token);
@@ -254,7 +254,7 @@ static bool check_gateway_alive(volatile uint8_t *sv, const char *gw_ip, unsigne
     uart1_rts_off();
     return false;
 }
-/* route.c - Part 3 of 3 (main entry point & Unix-style routing table output) */
+/* route.c - (main entry point & Unix-style routing table output) */
 
 int main(int argc, char *argv[]) {
     UART settings;
