@@ -1,4 +1,4 @@
-/* arp.c - Part 1 of 2 (ESP-12S/F RTS/CTS + UART1_IER isolation + /Mos/hosts) */
+/* arp.c - (ESP-12S/F RTS/CTS + UART1_IER isolation + /Mos/hosts) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -192,7 +192,7 @@ static bool lookup_ip_in_hosts(const char *target_ip, char *out_name, size_t max
     fclose(file);
     return false;
 }
-/* arp.c - Part 2A (Clean LAN ICMP & TCP CONNECT-only probes + /Mos/hosts scan) */
+/* arp.c - (Clean LAN ICMP & TCP CONNECT-only probes + /Mos/hosts scan) */
 
 /* Fast LAN ICMP probe (short timeout tuned for local subnet).
  * Returns:
@@ -375,7 +375,7 @@ static void scan_hosts_file(volatile uint8_t *sv, const char *local_ip, const ch
     }
     fclose(file);
 }
-/* arp.c - Part 2B (main entry point & subnet sweep) */
+/* arp.c - (main entry point & subnet sweep) */
 
 int main(int argc, char *argv[]) {
     UART settings;
