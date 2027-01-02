@@ -8,6 +8,7 @@ Network link status and active TCP/UDP socket monitor for the Agon Light / Agon 
 - Local Host Resolution (/Mos/hosts): Translates remote IPs into local host aliases by default and supports -n for numeric-only output.
 - Non-Destructive Flow Control (uart1_fc.asm): Reads status cleanly with UART1_IER isolation without altering existing CIPMUX/CIPMODE socket settings.
 
+## Hardware Requirements & Wiring
 Requires an **ESP-12S** (recommended) or **ESP-12F/07** running standard Espressif AT firmware (`115200 bps, 8N1`) wired to Agon's **Port C** GPIO header:
 
 ![Agon Light 2 to ESP-12S Wi-Fi Hardware Flow Control Wiring Diagram](https://github.com/Radiotux/Agon-Tools/raw/main/esp12-test/preview.jpeg)
